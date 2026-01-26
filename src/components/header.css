@@ -1,0 +1,26 @@
+.navbar {
+  padding: 16px 0;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  margin: 0 10px;
+  color: #333;
+}
+
+.nav-link.active {
+  border-bottom: 2px solid #c9a24d;
+}
+
+.icons i {
+  font-size: 1.1rem;
+  margin: 0 8px;
+  cursor: pointer;
+}
+
+.shop-btn {
+  background-color: #c9a24d;
+  border: none;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+}
