@@ -13,6 +13,8 @@ import Layout from "./components/admin/Layout.jsx";
 import Products from "./components/admin/Products.jsx";
 import Adminlogin from "./components/admin/Adminlogin.jsx";
 import Dashboard from "./components/admin/Dashboard.jsx";
+import Product from "./components/Product.jsx";
+import AllProducts from "./components/admin/AllProducts.jsx";
 function App() {
   const [count, setCount] = useState(0);
   return (
@@ -26,8 +28,10 @@ function App() {
             <Route path="/lighting" element={<Lights />} />
             <Route path="/kitchen" element={<Kitchen></Kitchen>} />
             <Route path="/addProduct" element={<AddProduct />} />
-            <Route path="/" element={<Home />} />
-            {/* <Route path="/allproducts" element={<allProducts></allProducts>} /> */}
+            <Route path="/product" element={<Product />} />
+
+            <Route path="/product/:id" element={<Product />} />
+            <Route path="/allproducts" element={<AllProducts></AllProducts>} />
             {/* <Route path="/state" element={<State></State>} />
           <Route path="/task" element={<Task></Task>} />
           <Route path="/crud" element={<Crud></Crud>} /> */}

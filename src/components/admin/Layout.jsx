@@ -20,14 +20,12 @@ function Layout() {
               <div class="position-sticky">
                 <div class="list-group list-group-flush mx-2 mt-2">
                   <Link to={"/admin"}>
-                    <a
-                      class="list-group-item text-decoration-none py-2 ripple"
-                      aria-current="true"
+                    <div
+                      class="list-group-item py-2 ripple text-decoration-none"
+                      // aria-current="true"
                     >
-                      <span className="text-decoration-none">
-                        Main dashboard
-                      </span>
-                    </a>
+                      Main dashboard
+                    </div>
                   </Link>
                   <Link to={"/admin/addproduct"}>
                     <a class="list-group-item list-group-item-action py-2 ripple">

@@ -28,6 +28,7 @@ function Adminlogin() {
     let isLoggedIn = localStorage.getItem("isLoggedIn");
 
     if (isLoggedIn) {
+      
       navigate("/admin");
     }
   }, []);
@@ -42,7 +43,7 @@ function Adminlogin() {
                   <div class="text-center mb-3">
                     <a href="#!">
                       <img
-                        src="https://igaptechnologies.com/assets/images/logo.png"
+                        src="logo.png"
                         alt="BootstrapBrain Logo"
                         width="175"
                         height="57"
@@ -50,7 +51,7 @@ function Adminlogin() {
                     </a>
                   </div>
                   <h2 class="fs-6 fw-normal text-center text-secondary mb-4">
-                    Sign in to your account
+                    {/* Sign in to your account */}
                   </h2>
                   <form action="#!">
                     <div class="row gy-2 overflow-hidden">
