@@ -28,7 +28,6 @@ function Adminlogin() {
     let isLoggedIn = localStorage.getItem("isLoggedIn");
 
     if (isLoggedIn) {
-      
       navigate("/admin");
     }
   }, []);

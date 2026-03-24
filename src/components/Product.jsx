@@ -72,7 +72,7 @@ import axios from "axios";
 import { Strikethrough } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
+import { storeAddToCart } from "../features/cart/CartSlice";
 function Product() {
   const { id } = useParams(); // ⭐ URL मधून id
   const [product, setProduct] = useState(null);
@@ -100,7 +100,12 @@ function Product() {
         <button className="btn btn-primary w-50">Buy Now</button>
         <br />
         <br></br>
-        <button className="btn btn-secondary w-50">Add to Cart</button>
+        <button
+          onClick={() => dispatch(storeAddToCart(product))}
+          className="bg-black text-white px-4 py-2 mt-2 rounded"
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   );

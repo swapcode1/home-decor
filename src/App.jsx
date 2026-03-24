@@ -15,6 +15,7 @@ import Adminlogin from "./components/admin/Adminlogin.jsx";
 import Dashboard from "./components/admin/Dashboard.jsx";
 import Product from "./components/Product.jsx";
 import AllProducts from "./components/admin/AllProducts.jsx";
+import Footer from "./components/Footer.jsx";
 function App() {
   const [count, setCount] = useState(0);
   return (
@@ -29,20 +30,18 @@ function App() {
             <Route path="/kitchen" element={<Kitchen></Kitchen>} />
             <Route path="/addProduct" element={<AddProduct />} />
             <Route path="/product" element={<Product />} />
-
             <Route path="/product/:id" element={<Product />} />
             <Route path="/allproducts" element={<AllProducts></AllProducts>} />
-            {/* <Route path="/state" element={<State></State>} />
-          <Route path="/task" element={<Task></Task>} />
-          <Route path="/crud" element={<Crud></Crud>} /> */}
             <Route path="/adminlogin" element={<Adminlogin></Adminlogin>} />
+            <Route path="/footer" element={<Footer></Footer>} />
+
             <Route path="/admin" element={<Layout />}>
               <Route index element={<Dashboard />} />
               <Route path="/admin/addproduct" element={<AddProduct />} />
               <Route path="/admin/products" element={<Products />} />
             </Route>
           </Routes>
-          {/* <Footer></Footer> */}
+          <Footer></Footer>
         </BrowserRouter>
       </div>
     </>
@@ -50,3 +49,8 @@ function App() {
 }
 
 export default App;
+{
+  /* <Route path="/state" element={<State></State>} />
+          <Route path="/task" element={<Task></Task>} />
+          <Route path="/crud" element={<Crud></Crud>} /> */
+}
