@@ -6,8 +6,11 @@ body {
 }
 h1, h2, h3, h4 {
   font-family: 'Playfair Display', serif;
+  text-decoration: none;
 }
-
+h4{
+  text-color:white;
+}
 span{
   text-decoration: 'none'
 }

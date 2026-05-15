@@ -16,13 +16,14 @@ import Dashboard from "./components/admin/Dashboard.jsx";
 import Product from "./components/Product.jsx";
 import AllProducts from "./components/admin/AllProducts.jsx";
 import Footer from "./components/Footer.jsx";
+import Cart from "./features/cart/Cart.jsx";
 function App() {
   const [count, setCount] = useState(0);
   return (
     <>
       <div className="App">
         <BrowserRouter>
-          <Header></Header>
+          <Header />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/walldecor" element={<WallDecor />} />
@@ -33,6 +34,7 @@ function App() {
             <Route path="/product/:id" element={<Product />} />
             <Route path="/allproducts" element={<AllProducts></AllProducts>} />
             <Route path="/adminlogin" element={<Adminlogin></Adminlogin>} />
+            <Route path="/cart" element={<Cart></Cart>} />
             <Route path="/footer" element={<Footer></Footer>} />
 
             <Route path="/admin" element={<Layout />}>

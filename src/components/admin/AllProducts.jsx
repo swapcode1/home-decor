@@ -1,13 +1,14 @@
-import React from "react";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import product from "../Product";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { useNavigate } from "react-router-dom";
-function AllProducts() {
+import { storeAddToCart } from "../../features/cart/cartSlice";
+import { useDispatch } from "react-redux";
+export default function AllProducts() {
   const [id, setId] = useState(undefined);
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
   const [data, setData] = useState([]);
   // const [newData, setNewData] = useState([]);
   function loadData() {
@@ -18,14 +19,28 @@ function AllProducts() {
         setData(res.data);
       });
   }
+  function addToCart(e, product) {
+    e.preventDefault();
+    let cartproduct = {
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.image,
+      quantity: 1,
+    };
 
+    console.log(product);
+    console.log(cartproduct);
+    dispatch(storeAddToCart(cartproduct));
+  }
   useEffect(() => {
     loadData();
   }, []);
 
   return (
     <>
-      <h1 className="title text-center">allProducts</h1>
+      <h1 className="title text-center">All Products</h1>
+      <hr></hr>
       <div className="container mx-auto">
         <div className="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
           {data.map((item) => (
@@ -48,9 +63,12 @@ function AllProducts() {
                     {/* <p className="card-title text-center mb-3">
                       In stock:{item.stock}
                     </p> */}
-
-                    <button className="btn btn-primary mt-auto">
-                      Add to cart
+                    <button
+                      onClick={(e) => addToCart(e, product)}
+                      style={{ backgroundColor: "#88c8bc", color: "black" }}
+                      className="btn btn-primary"
+                    >
+                      <i class="icon-shopping-cart"></i> Add to Cart
                     </button>
                   </div>
                 </div>
@@ -62,4 +80,3 @@ function AllProducts() {
     </>
   );
 }
-export default AllProducts;

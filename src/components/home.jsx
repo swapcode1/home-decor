@@ -163,7 +163,7 @@ function home() {
         {/* FEATURED COLLECTION */}
         <section className="section soft">
           <h2>Why Choose Decora?</h2>
-
+          <br></br>
           <div className="features">
             <span>✔ Premium Materials</span>
             <span>✔ Handcrafted Designs</span>

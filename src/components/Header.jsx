@@ -1,8 +1,11 @@
 // import { Link } from "react-router-dom";
 import { Link } from "react-router-dom";
 import "./header.css";
+import { useSelector } from "react-redux";
 
 export default function Header() {
+  let cart = useSelector((state) => state.cart.products);
+
   return (
     <>
       <div className="container-fluid">
@@ -49,22 +52,38 @@ export default function Header() {
             </li>
             <li>
               <Link
-                to={"/productcard"}
-                className="nav-item text-decoration-none"
-              >
-                <p className="nav-link ">Productcard</p>
-              </Link>
-            </li>
-            <li>
-              <Link
                 to={"/adminlogin"}
                 className="nav-item text-decoration-none"
               >
                 <a className="nav-link">Admin-Login</a>
               </Link>
             </li>
+            <li className="cart">
+              <Link to="/cart">
+                <button
+                  type="button"
+                  className="btn btn-light position-relative"
+                >
+                  <i class="bi bi-cart"></i>
+                  {/* [{cart.length}] */}
+                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {cart.length}
+
+                    {/* <span className="visually-hidden">unread messages</span> */}
+                  </span>
+                </button>
+                {/* <i className="icon-shopping-cart"></i> */}
+              </Link>
+            </li>
           </ul>
         </header>
+      </div>
+      <div class="offer-bar">
+        <div class="marquee-container">
+          <h4 class="marquee-content">
+            Play games and win exciting discounts upto 30% flat!!!!
+          </h4>
+        </div>
       </div>
     </>
   );

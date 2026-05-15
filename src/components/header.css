@@ -24,3 +24,37 @@
   padding: 8px 18px;
   font-size: 0.85rem;
 }
+.offer-bar {
+  position: -webkit-sticky; /* or fixed */
+  top: 50px; /* Assuming navbar height is 50px */
+  width: 100%;
+  z-index: 1000; /* Ensures it stays on top of content */
+  content: center;
+  background-color:blanchedalmond;
+}
+
+
+/* this is for the marquee substitute */
+.marquee-container {
+  width: 100%;
+  overflow: hidden; /* Keeps the content inside the container */
+  border: 1px solid black;
+}
+
+.marquee-content {
+  /* Define the animation */
+  animation: alternateMarquee 50s infinite alternate linear; /* 3s duration, infinite loop, alternates direction, linear speed */
+  white-space: nowrap; /* Keeps text on one line */
+  display: inline-block;
+  padding-left: 100%; /* Start the content off-screen to the right */
+}
+
+/* Define the animation movement */
+@keyframes alternateMarquee {
+  0% {
+    transform: translateX(0); /* Start position at the left edge of the container */
+  }
+  100% {
+    transform: translateX(-100%); /* End position moving to the right */
+  }
+}

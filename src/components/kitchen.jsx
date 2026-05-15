@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import SkeletonCard from "./SkeletonCard";
+import { Card } from "./ui/card";
 function kitchen() {
   const products1 = [
     {
@@ -78,20 +79,16 @@ function kitchen() {
         setProducts(kitchenProducts);
       });
   }, []);
-  if (!product) return <p>Loading...</p>;
+  if (!products) return <p>Loading...</p>;
   return (
     <div className="container">
       <h2 className="my-4">Kitchen</h2>
 
       <div className="row row-cols-1 row-cols-md-4 g-4">
         <div className="product-grid">
-          {loading
-            ? Array(6)
-                .fill()
-                .map((_, index) => <SkeletonCard key={index} />)
-            : products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+          {products.map((product) => (
+            <Card key={product.id} product={product} />
+          ))}
         </div>
         {products.map((item) => (
           <div key={item.id} onClick={() => navigate(`/product/${item.id}`)}>
